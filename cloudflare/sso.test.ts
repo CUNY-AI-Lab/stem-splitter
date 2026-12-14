@@ -163,6 +163,7 @@ test('expired sessions offer login, revoked access offers help, and unverified s
     const html = await response.text();
     assert.doesNotMatch(html, /My account/);
     assert.match(html, status === 401 ? />CUNY Login<\/a>/ : status === 403 ? />Request Lab access<\/a>/ : />Retry<\/a>/);
+    assert.equal(html.includes('href="https://ailab.gc.cuny.edu/faq/#class-review"'), status === 403);
     if (status !== 401) assert.doesNotMatch(html, /CUNY Login/);
   }
   const wrongAudience = await issuer.mintIdentityJwt({ audience: 'cail:gateway', subject: TEST_SUBJECTS.alice });
