@@ -14,6 +14,7 @@ export function signInHelp(next: string): Response {
 </ol>
 <p>If you started from a class invitation, reopen your original invitation in the private window.</p>
 <p>Already signed in, but your Lab access is pending? Use your class invitation or <a href="https://ailab.gc.cuny.edu/request-access/">request Lab access</a>. Clearing cookies will not change your access approval.</p>
+<p>Teaching a class? Before you apply, read <a href="https://ailab.gc.cuny.edu/faq/#class-review">how the Lab reviews class applications</a>.</p>
 <p><a href="https://ailab.gc.cuny.edu/blog/cuny-login-sso/">Full sign-in guide and browser instructions</a> · <a href="mailto:ailab@gc.cuny.edu">Contact the Lab</a></p>
 <p class="account-help">Starting sign-in again does not delete your saved splits. Guest work stays in the browser where you created it.</p>
 </main></body></html>`, {headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff','X-Robots-Tag':'noindex, nofollow','Content-Security-Policy':"default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"}});

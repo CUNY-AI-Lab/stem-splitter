@@ -86,7 +86,7 @@ function signInFailure(request: Request, status = 401): Response {
   const action = safe === 403
     ? '<a class="account-button" href="https://ailab.gc.cuny.edu/request-access/">Request Lab access</a>'
     : `<a class="account-button" href="/auth/login">${safe === 401 ? 'CUNY Login' : 'Retry'}</a>`;
-  const access = safe === 403 ? '<p><a href="mailto:ailab@gc.cuny.edu">Contact the Lab</a></p>' : '';
+  const access = safe === 403 ? '<p>Teaching a class? Before you apply, read <a href="https://ailab.gc.cuny.edu/faq/#class-review">how the Lab reviews class applications</a>.</p><p><a href="mailto:ailab@gc.cuny.edu">Contact the Lab</a></p>' : '';
   const headers = new Headers({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer',
     'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, nofollow',
     'Content-Security-Policy': "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'" });
