@@ -4,6 +4,9 @@ import { createTestIdentityIssuer, TEST_SUBJECTS } from '@cuny-ai-lab/cail-ident
 import { readFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { schemaStatements } from '../tests/e2e/schema-statements.mjs';
+
+// A datetime-local value a year from now, so the access end date never falls in the past.
+const futureAccessEnd = new Date(Date.now() + 365 * 86_400_000).toISOString().slice(0, 16);
 const receipts = process.env.STEM_SCREENSHOT_DIR;
 test('CAIL student, instructor and admin surfaces; no Crate and attribution-bearing Remixer capture', async ({ page, context }) => {
   const issuer = await createTestIdentityIssuer();
@@ -165,7 +168,7 @@ test('CAIL student, instructor and admin surfaces; no Crate and attribution-bear
     await page.getByRole('combobox', { name: 'Account', exact: true }).selectOption(TEST_SUBJECTS.alice);
     expect((await page.getByRole('button', { name: 'Save changes', exact: true }).boundingBox()).height).toBeGreaterThanOrEqual(44);
     await page.locator('#access-role').selectOption('instructor');
-    await page.locator('#access-expiry').fill('2026-12-01T12:00');
+    await page.locator('#access-expiry').fill(futureAccessEnd);
     await page.getByRole('button', { name: 'Save changes', exact: true }).click();
     await expect(page.locator('#access-status')).toHaveText('Access updated.');
     if (receipts) await page.screenshot({ path: `${receipts}/04-admin-access-fixture.png`, fullPage: true, animations: 'disabled' });
