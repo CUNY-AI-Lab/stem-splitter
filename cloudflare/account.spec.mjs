@@ -10,6 +10,9 @@ import { fileURLToPath } from 'node:url';
 import { schemaStatements } from '../tests/e2e/schema-statements.mjs';
 import { handleAuth, SESSION_COOKIE, LOGIN_COOKIE } from './sso.ts';
 
+// A datetime-local value a year from now, so the access end date never falls in the past.
+const futureAccessEnd = new Date(Date.now() + 365 * 86_400_000).toISOString().slice(0, 16);
+
 // Auth navigation needs a real HTTPS response: WebKit cannot fulfill redirects
 // through Playwright routing, and routed fake origins do not exercise its cookie
 // transport. Only this disposable loopback certificate is untrusted; HTTPS,
@@ -263,7 +266,7 @@ test('Account stays simple; administration is deliberate, responsive, and recove
     await expect(page.getByLabel('Instructor access ends', { exact: true })).toBeVisible();
     await expect(page.getByLabel('Instructor access ends', { exact: true })).toHaveAttribute('required', '');
     await expect(page.getByLabel('No end date', { exact: true })).not.toBeChecked();
-    await page.getByLabel('Instructor access ends', { exact: true }).fill('2026-12-01T12:00');
+    await page.getByLabel('Instructor access ends', { exact: true }).fill(futureAccessEnd);
     await page.getByRole('combobox', { name: 'Access level', exact: true }).selectOption('student');
     await page.getByLabel('Allow access to Stem Splitter', { exact: true }).uncheck();
     const [update] = await Promise.all([
@@ -348,7 +351,7 @@ test('Account stays simple; administration is deliberate, responsive, and recove
     await page.getByText('Manage access', { exact: true }).click();
     await page.getByRole('combobox', { name: 'Account', exact: true }).selectOption(TEST_SUBJECTS.alice);
     await page.getByRole('combobox', { name: 'Access level', exact: true }).selectOption('instructor');
-    await page.getByLabel('Instructor access ends', { exact: true }).fill('2026-12-01T12:00');
+    await page.getByLabel('Instructor access ends', { exact: true }).fill(futureAccessEnd);
     await page.getByRole('button', { name: 'Save changes', exact: true }).click();
     await expect(page.locator('#access-status')).toHaveText('Access updated.');
     // End the previous actor's page before switching this fixture's identity.

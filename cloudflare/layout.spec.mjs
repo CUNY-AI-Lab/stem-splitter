@@ -65,8 +65,8 @@ for (const remixer of [false, true]) test(`No Crate and no adversarial panel; Re
       if (width === 1280) expect(fit.size).toBe(fit.base);
     }
     // The header lines up at every width: the logo spans the capitals of "Stem" (cap tops to
-    // baseline), the account line sits on the baseline of "Splitter", the account link keeps its
-    // 44 px tap area without covering the logo, and the subtitle starts where the title does.
+    // baseline), the account link sits directly below it with a 44 px tap area that does not cover
+    // the logo, and the subtitle starts where the title does.
     for (const width of [320, 375, 390, 616, 1280]) {
       await page.setViewportSize({ width, height: 900 });
       await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
@@ -78,7 +78,7 @@ for (const remixer of [false, true]) test(`No Crate and no adversarial panel; Re
           fontOf(node.parentElement); return range.getClientRects()[0].top + context.measureText(text).fontBoundingBoxAscent; };
         const inkLeft = (element, text) => { const range = document.createRange(); range.selectNodeContents(element.firstChild ?? element);
           fontOf(element); return range.getClientRects()[0].left - context.measureText(text).actualBoundingBoxLeft; };
-        const brand = document.querySelector('.masthead .home-brand'), stem = brand.firstChild, splitter = brand.querySelector('span').firstChild;
+        const brand = document.querySelector('.masthead .home-brand'), stem = brand.firstChild;
         const stemBaseline = baselineOf(stem, 'Stem');
         fontOf(brand);
         const capTop = stemBaseline - context.measureText('S').actualBoundingBoxAscent;
@@ -88,7 +88,7 @@ for (const remixer of [false, true]) test(`No Crate and no adversarial panel; Re
         const logo = document.querySelector('.masthead .lab-logo').getBoundingClientRect(), tap = link.getBoundingClientRect();
         const logoTap = document.querySelector('.masthead .lab-brand').getBoundingClientRect();
         const tagline = document.querySelector('.masthead .tagline p');
-        return { capTop, stemBaseline, splitterBaseline: baselineOf(splitter, 'Splitter'), navBaseline: baselineOf(navText, navText.textContent.trim()),
+        return { capTop, stemBaseline, navBaseline: baselineOf(navText, navText.textContent.trim()),
           logoTop: logo.top, logoBottom: logo.bottom, logoRight: logo.right, navRight: nav.getBoundingClientRect().right, tapTop: tap.top, tapHeight: tap.height,
           logoTapHeight: logoTap.height, logoTapBottom: logoTap.bottom,
           titleInk: inkLeft(brand, 'S'), taglineInk: tagline ? inkLeft(tagline, tagline.textContent.trim()[0]) : null };
@@ -97,7 +97,8 @@ for (const remixer of [false, true]) test(`No Crate and no adversarial panel; Re
       // Canvas ink metrics round differently on Linux and macOS (1.047 px at 1280 px).
       expect(Math.abs(header.logoTop - header.capTop), at).toBeLessThanOrEqual(1.5);
       expect(Math.abs(header.logoBottom - header.stemBaseline), at).toBeLessThanOrEqual(1.5);
-      expect(Math.abs(header.navBaseline - header.splitterBaseline), at).toBeLessThanOrEqual(1);
+      expect(header.navBaseline, at).toBeGreaterThan(header.logoBottom);
+      expect(header.navBaseline - header.logoBottom, at).toBeLessThanOrEqual(24);
       expect(Math.abs(header.logoRight - header.navRight), at).toBeLessThanOrEqual(1);
       expect(header.tapHeight, at).toBeGreaterThanOrEqual(44);
       expect(header.logoTapHeight, at).toBeGreaterThanOrEqual(44);
